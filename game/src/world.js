@@ -222,9 +222,9 @@ export function squashPest(state, index) {
 }
 
 /** Buy seeds at the market price. */
-export function buySeeds(state, cropId, qty) {
+export function buySeeds(state, cropId, qty = 1) {
   const crop = resolveCrop(cropId);
-  if (!crop || crop.seedCost <= 0) return false;
+  if (!crop || crop.seedCost <= 0 || !Number.isInteger(qty) || qty <= 0) return false;
   const cost = crop.seedCost * qty;
   if (state.coins < cost) {
     say(state, `Need ${cost} coins for ${qty}x ${crop.name} seeds.`);
