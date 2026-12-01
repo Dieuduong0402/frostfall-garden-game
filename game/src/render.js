@@ -447,7 +447,7 @@ export function createRenderer(canvas) {
     const frost = frostCountdown(state);
     const urgent = state.day >= FROST_DAY - 2 && !state.frostDone;
     text(ctx, `HARVEST BEFORE THE FROST — ${frost}`, 640, 29, 17, urgent ? '#ff8787' : '#ffe066', 'bold', 'center');
-    text(ctx, `DAY ${state.day}/16 · ${s.name}`, 1010, 20, 13, '#ffffff', 'bold', 'right');
+    text(ctx, `DAY ${Math.min(state.day, 16)}/16 · ${s.name}`, 1010, 20, 13, '#ffffff', 'bold', 'right');
     text(ctx, `COINS ${state.coins}`, 1010, 38, 13, '#ffd43b', 'bold', 'right');
     text(ctx, `SCORE ${state.earned + state.goals.harvest * 2}`, 1266, 20, 12, '#ced4da', 'bold', 'right');
     text(ctx, `SEEDS ${Object.values(state.seeds).reduce((a, b) => a + b, 0)} · HARVEST ${totalHarvest(state)}`, 1266, 38, 12, '#ced4da', 'bold', 'right');

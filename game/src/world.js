@@ -381,9 +381,11 @@ export function endDay(state) {
     return EVENT_OVER;
   }
   const nextSeason = seasonOfDay(state.day);
-  if (nextSeason.id !== season.id) {
+  if (event === EVENT_FROST) {
+    // Keep the frost message: the season-change note must not overwrite it.
+  } else if (nextSeason.id !== season.id) {
     say(state, `${nextSeason.name} begins — ${nextSeason.note}. Growth x${nextSeason.growth}.`);
-  } else if (event !== EVENT_FROST) {
+  } else {
     say(state, `Day ${state.day} — ${nextSeason.name}. ${frostCountdown(state)}.`);
   }
   spawnPests(state);
