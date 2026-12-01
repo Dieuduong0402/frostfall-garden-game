@@ -519,6 +519,7 @@ export function createRenderer(canvas) {
     });
     if (items.length === 0) text(ctx, 'Nothing yet — harvest a crop!', RIGHT.x + 12, hy + 24, 11, '#868e96');
     if (items.length > 4) text(ctx, `+ ${items.length - 4} more in the market`, RIGHT.x + 12, hy + 8 + 4 * 20 + 12, 11, '#adb5bd');
+    else text(ctx, '12 CROPS x 4 STAGES · 76 PROGRESSION', RIGHT.x + RIGHT.w / 2, RIGHT.y + RIGHT.h - 8, 10, '#ffd43b', 'bold', 'center');
   }
 
   function drawBottomBar(state) {
